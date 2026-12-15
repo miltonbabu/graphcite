@@ -1,9 +1,9 @@
 """Knowledge graph store backed by NetworkX, saved as a simple JSON file.
 
 Nodes are entities (normalized key -> display name, type, description).
-Edges are relations with relation type, confidence, and evidence chunk ids.
-Phase 5 will add Neo4j as an optional backend using the same interface.
-"""
+Edges are relations with relation type, confidence, evidence text, and source
+chunk ids. Supports neighbor traversal up to N hops and simple JSON persistence
+in data/graph.json."""
 
 import json
 from pathlib import Path

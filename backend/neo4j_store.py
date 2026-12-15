@@ -2,9 +2,8 @@
 
 NetworkX remains the default zero-dependency graph store. If NEO4J_URI is set
 (for example after `docker compose up -d`), the graph is also exported to Neo4j
-so it can be explored in Neo4j Browser. Any connection error falls back to
-NetworkX without breaking the app.
-"""
+with an app namespace, safe typed relationship names, and graceful fallback on
+any connection error."""
 
 import logging
 import re

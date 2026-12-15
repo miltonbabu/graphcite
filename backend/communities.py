@@ -1,10 +1,9 @@
-"""Community detection and summaries (Phase 4, Microsoft GraphRAG style).
+"""Community detection and summaries (Microsoft GraphRAG style).
 
 Louvain groups closely connected graph entities into communities. For each
-community we build a grounded fact sheet, ask the LLM for a short summary, and
-store the summary as a retrievable document. Global questions ("what are the
-main themes?") then retrieve these summaries instead of single chunks.
-"""
+community we build a grounded fact sheet, ask the LLM for a short summary (or
+use a deterministic template offline), and store summaries in Chroma plus
+data/communities.json for global questions."""
 
 import json
 import logging
