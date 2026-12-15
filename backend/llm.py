@@ -1,4 +1,9 @@
-"""Small wrapper around any OpenAI-compatible chat completion API."""
+"""Small wrapper around any OpenAI-compatible chat completion API.
+
+Reads base URL, API key, and model from backend.config, so DeepSeek, OpenAI,
+Qwen, or a local Ollama endpoint all work without code changes. call_llm()
+centralizes temperature, token limits, and error handling for extraction,
+summarization, and answer generation."""
 
 from typing import Dict, List, Optional
 

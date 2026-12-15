@@ -1,10 +1,10 @@
-"""Entity / relation extraction from chunks (Phase 2).
+"""Entity / relation extraction from chunks and knowledge graph construction.
 
 Two modes:
 - LLM mode (when LLM_API_KEY is set): asks the LLM for strict JSON.
-- Offline heuristic mode: capitalized phrases as entities and co-occurring
-  entities as `co_occurs_with` relations, so the demo still works without a key.
-"""
+- Offline fallback: capitalized phrases become entities and entities in the
+  same sentence get a co_occurs_with relation so the pipeline still runs.
+build_graph() runs extraction over all chunks and returns a NetworkX graph."""
 
 import json
 import logging
