@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://graphcite.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-graphcite.streamlit.app-2DD4BF?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the live demo" /></a>
+</p>
+
+<p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
   <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
@@ -14,8 +18,13 @@
 
 <p align="center">
   <strong>GraphRAG Question Answering with Citations and Reasoning Paths</strong><br/>
-  Upload documents → build a knowledge graph + vector index → ask questions → get cited answers with reasoning paths.<br/>
+  Upload documents → build a knowledge graph + vector index → ask questions → get cited answers with reasoning paths — <a href="https://graphcite.streamlit.app/"><strong>try the live demo</strong></a>.<br/>
   Compared against a plain Vector RAG baseline on a real 30-question benchmark.
+</p>
+
+<p align="center">
+  <strong>Live demo:</strong> <a href="https://graphcite.streamlit.app/">graphcite.streamlit.app</a> (Streamlit demo mode — backend modules run directly, no FastAPI server needed)<br/>
+  <strong>Full version:</strong> FastAPI + Neo4j via Docker locally
 </p>
 
 <p align="center">
@@ -34,15 +43,6 @@
 </p>
 
 <p align="center"><sub>Built by <strong>Milton Babu</strong> — <a href="https://github.com/miltonbabu">GitHub</a> · <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a></sub></p>
-
-<p align="center">
-  <a href="https://graphcite.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-graphcite.streamlit.app-2DD4BF?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the live demo" /></a>
-</p>
-
-<p align="center">
-  <strong>Live demo:</strong> <a href="https://graphcite.streamlit.app/">graphcite.streamlit.app</a> (Streamlit demo mode — backend modules run directly, no FastAPI server needed)<br/>
-  <strong>Full version:</strong> FastAPI + Neo4j via Docker locally
-</p>
 
 ---
 
