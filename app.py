@@ -40,6 +40,38 @@ from backend.visualize import save_graph_html
 
 st.set_page_config(page_title="GraphCite", layout="wide")
 
+st.markdown(
+    """
+    <style>
+    div[data-testid="stChatInput"] {
+        border: 2px solid #38bdf8 !important;
+        border-radius: 18px !important;
+        background: #ffffff !important;
+        padding: 4px 6px !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    div[data-testid="stChatInput"]:focus-within {
+        border-color: #0284c7 !important;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22),
+                    0 10px 28px rgba(15, 23, 42, 0.14) !important;
+    }
+    div[data-testid="stChatInput"] textarea {
+        color: #0f172a !important;
+        font-size: 1rem !important;
+    }
+    div[data-testid="stChatInput"] textarea::placeholder {
+        color: #64748b !important;
+        opacity: 1 !important;
+    }
+    div[data-testid="stChatInput"] button {
+        border-radius: 12px !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 @st.cache_resource
 def load_resources():
@@ -273,7 +305,8 @@ def main():
                     st.markdown(result["answer"])
                     render_result_details(result)
 
-        question = st.chat_input("Message GraphRAG about your documents...")
+        st.caption("Type your question in the box below and press Enter to ask GraphCite.")
+        question = st.chat_input("Ask a question about your documents...")
         if question:
             ask_and_store(question)
             st.rerun()
