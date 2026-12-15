@@ -3,10 +3,8 @@
 Run with:
     uvicorn backend.main:app --reload --port 8000
 
-Interactive docs: http://127.0.0.1:8000/docs
-Endpoints: health, ask, compare, documents (list/upload/delete), rebuild,
-communities, graph, visualize, evaluate.
-"""
+Endpoints include /health, /ask, /compare, /documents, /documents/upload,
+DELETE /documents/{name}, /rebuild, /communities, /graph, /visualize, and /evaluate."""
 
 import time
 from dataclasses import replace
