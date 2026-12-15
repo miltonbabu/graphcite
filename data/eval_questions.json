@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "category": "answerable",
+    "question": "What does GraphRAG combine?",
+    "reference_answer": "GraphRAG combines knowledge graphs with retrieval augmented generation (RAG).",
+    "answer_keywords": ["knowledge graph", "retrieval"],
+    "evidence_keywords": ["combines knowledge graphs"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 2,
+    "category": "answerable",
+    "question": "What does a knowledge graph store?",
+    "reference_answer": "A knowledge graph stores entities and relations.",
+    "answer_keywords": ["entities", "relations"],
+    "evidence_keywords": ["stores entities and relations"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 3,
+    "category": "answerable",
+    "question": "What does vector search find?",
+    "reference_answer": "Vector search finds similar text chunks.",
+    "answer_keywords": ["similar", "chunks"],
+    "evidence_keywords": ["vector search finds similar"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 4,
+    "category": "answerable",
+    "question": "Why does graph search help multi-hop question answering?",
+    "reference_answer": "Graph search follows relations between entities, which helps multi-hop question answering.",
+    "answer_keywords": ["relations", "multi-hop"],
+    "evidence_keywords": ["multi-hop question answering"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 5,
+    "category": "answerable",
+    "question": "How many stages does a typical GraphRAG pipeline have?",
+    "reference_answer": "A typical GraphRAG pipeline has four stages.",
+    "answer_keywords": ["four"],
+    "evidence_keywords": ["four stages"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 6,
+    "category": "answerable",
+    "question": "What happens in the first stage of the GraphRAG pipeline?",
+    "reference_answer": "Documents are parsed into pages and split into overlapping chunks.",
+    "answer_keywords": ["parsed", "chunks"],
+    "evidence_keywords": ["parsed into pages"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 7,
+    "category": "answerable",
+    "question": "What happens to each chunk in the second stage?",
+    "reference_answer": "Each chunk is embedded into a vector and stored in a vector database.",
+    "answer_keywords": ["embedded", "vector"],
+    "evidence_keywords": ["embedded into a vector"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 8,
+    "category": "answerable",
+    "question": "What does the LLM extract from chunks in the third stage?",
+    "reference_answer": "The LLM extracts entities and relations from the chunks.",
+    "answer_keywords": ["entities", "relations"],
+    "evidence_keywords": ["extracts entities and relations"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 9,
+    "category": "answerable",
+    "question": "What does community detection group?",
+    "reference_answer": "Community detection groups related entities.",
+    "answer_keywords": ["related entities"],
+    "evidence_keywords": ["community detection groups"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 10,
+    "category": "answerable",
+    "question": "What does the LLM write for each community?",
+    "reference_answer": "The LLM writes a summary for each community.",
+    "answer_keywords": ["summary"],
+    "evidence_keywords": ["summary for each community"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 11,
+    "category": "answerable",
+    "question": "What does hybrid retrieval combine at query time?",
+    "reference_answer": "It combines vector similarity, BM25 keyword search, graph neighbours, and community summaries.",
+    "answer_keywords": ["vector", "bm25", "community summaries"],
+    "evidence_keywords": ["hybrid retrieval combines"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 12,
+    "category": "answerable",
+    "question": "What does the reranker keep?",
+    "reference_answer": "The reranker keeps the most relevant evidence.",
+    "answer_keywords": ["relevant evidence"],
+    "evidence_keywords": ["reranker keeps"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 13,
+    "category": "answerable",
+    "question": "What must the final answer cite?",
+    "reference_answer": "The final answer must cite the source document and page.",
+    "answer_keywords": ["source document", "page"],
+    "evidence_keywords": ["source document and page"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 14,
+    "category": "answerable",
+    "question": "What should the system do when the evidence is not sufficient?",
+    "reference_answer": "The system should refuse to answer.",
+    "answer_keywords": ["refuse"],
+    "evidence_keywords": ["refuse to answer"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 15,
+    "category": "answerable",
+    "question": "Which database stores the knowledge graph?",
+    "reference_answer": "Neo4j stores the knowledge graph.",
+    "answer_keywords": ["neo4j"],
+    "evidence_keywords": ["neo4j stores the knowledge graph"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 16,
+    "category": "answerable",
+    "question": "Which database stores vector embeddings?",
+    "reference_answer": "ChromaDB stores vector embeddings.",
+    "answer_keywords": ["chromadb"],
+    "evidence_keywords": ["chromadb stores vector embeddings"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 17,
+    "category": "answerable",
+    "question": "What does Microsoft GraphRAG use to answer global questions?",
+    "reference_answer": "Microsoft GraphRAG uses community summaries to answer global questions.",
+    "answer_keywords": ["community summaries"],
+    "evidence_keywords": ["global questions"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 18,
+    "category": "answerable",
+    "question": "Where does Milton study?",
+    "reference_answer": "Milton studies at NCWU in Zhengzhou, China.",
+    "answer_keywords": ["ncwu"],
+    "evidence_keywords": ["at ncwu"],
+    "expected_doc": "milton_profile.md"
+  },
+  {
+    "id": 19,
+    "category": "answerable",
+    "question": "What is Milton's major?",
+    "reference_answer": "Milton is a Computer Science student.",
+    "answer_keywords": ["computer science"],
+    "evidence_keywords": ["computer science student"],
+    "expected_doc": "milton_profile.md"
+  },
+  {
+    "id": 20,
+    "category": "answerable",
+    "question": "What are Milton's research interests?",
+    "reference_answer": "LLM agents, multimodal systems, and GraphRAG with knowledge-graph enhanced retrieval.",
+    "answer_keywords": ["llm agents", "multimodal systems", "graphrag"],
+    "evidence_keywords": ["research interests"],
+    "expected_doc": "milton_profile.md"
+  },
+  {
+    "id": 21,
+    "category": "multi-hop",
+    "question": "Which database stores the knowledge graph and which one stores vector embeddings?",
+    "reference_answer": "Neo4j stores the knowledge graph and ChromaDB stores vector embeddings.",
+    "answer_keywords": ["neo4j", "chromadb"],
+    "evidence_keywords": ["neo4j stores", "chromadb stores"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 22,
+    "category": "multi-hop",
+    "question": "List the four stages of the GraphRAG pipeline.",
+    "reference_answer": "Parsing into pages and chunks, embedding chunks into a vector database, LLM extraction of entities and relations, and community detection with summaries.",
+    "answer_keywords": ["parsed", "embedded", "extracts", "summary"],
+    "evidence_keywords": ["four stages", "community detection"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 23,
+    "category": "multi-hop",
+    "question": "Where does Milton study and what is his major?",
+    "reference_answer": "Milton studies at NCWU and studies Computer Science.",
+    "answer_keywords": ["ncwu", "computer science"],
+    "evidence_keywords": ["ncwu", "computer science"],
+    "expected_doc": "milton_profile.md"
+  },
+  {
+    "id": 24,
+    "category": "multi-hop",
+    "question": "What does Milton's current project combine and what does it compare?",
+    "reference_answer": "It combines a vector index, a knowledge graph, and community summaries, and compares plain vector RAG with GraphRAG.",
+    "answer_keywords": ["vector index", "knowledge graph", "community summaries", "compares"],
+    "evidence_keywords": ["vector index", "compares plain vector rag"],
+    "expected_doc": "milton_profile.md"
+  },
+  {
+    "id": 25,
+    "category": "multi-hop",
+    "question": "What does hybrid retrieval combine and what does the reranker keep?",
+    "reference_answer": "Hybrid retrieval combines vector similarity, BM25 keyword search, graph neighbours, and community summaries; the reranker keeps the most relevant evidence.",
+    "answer_keywords": ["bm25", "community summaries", "relevant evidence"],
+    "evidence_keywords": ["bm25 keyword search", "reranker keeps"],
+    "expected_doc": "graphrag_intro.txt"
+  },
+  {
+    "id": 26,
+    "category": "unanswerable",
+    "question": "What is the capital of France?",
+    "reference_answer": "",
+    "answer_keywords": [],
+    "evidence_keywords": [],
+    "expected_doc": null
+  },
+  {
+    "id": 27,
+    "category": "unanswerable",
+    "question": "Who won the 2018 FIFA World Cup?",
+    "reference_answer": "",
+    "answer_keywords": [],
+    "evidence_keywords": [],
+    "expected_doc": null
+  },
+  {
+    "id": 28,
+    "category": "unanswerable",
+    "question": "How many moons does Jupiter have?",
+    "reference_answer": "",
+    "answer_keywords": [],
+    "evidence_keywords": [],
+    "expected_doc": null
+  },
+  {
+    "id": 29,
+    "category": "unanswerable",
+    "question": "Who wrote the novel Pride and Prejudice?",
+    "reference_answer": "",
+    "answer_keywords": [],
+    "evidence_keywords": [],
+    "expected_doc": null
+  },
+  {
+    "id": 30,
+    "category": "unanswerable",
+    "question": "What is the boiling point of water at sea level?",
+    "reference_answer": "",
+    "answer_keywords": [],
+    "evidence_keywords": [],
+    "expected_doc": null
+  }
+]

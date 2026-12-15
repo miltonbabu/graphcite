@@ -1,0 +1,7 @@
+GraphRAG combines knowledge graphs with retrieval augmented generation (RAG). A knowledge graph stores entities and relations. Vector search finds similar text chunks. Graph search follows relations between entities, which helps multi-hop question answering.
+
+A typical GraphRAG pipeline has four stages. First, documents are parsed into pages and split into overlapping chunks. Second, each chunk is embedded into a vector and stored in a vector database. Third, an LLM extracts entities and relations from the chunks to build a knowledge graph. Fourth, community detection groups related entities and the LLM writes a summary for each community.
+
+At query time, hybrid retrieval combines vector similarity, BM25 keyword search, graph neighbours, and community summaries. A reranker keeps the most relevant evidence. The final answer must cite the source document and page, and the system should refuse to answer when the evidence is not sufficient.
+
+Neo4j stores the knowledge graph and ChromaDB stores vector embeddings. Microsoft GraphRAG uses community summaries to answer global questions.

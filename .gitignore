@@ -1,0 +1,23 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local vector store and generated graph/community/visualization files
+data/chroma/
+data/graph.json
+data/communities.json
+data/graph.html
+data/uploads/
+data/metadata.db*
+data/evaluation/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
