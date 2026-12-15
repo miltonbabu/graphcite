@@ -1,11 +1,9 @@
-"""Evaluation benchmark: plain Vector RAG vs GraphRAG (Phase 6).
+"""Evaluation benchmark: plain Vector RAG vs GraphRAG.
 
 Dataset: data/eval_questions.json (20 answerable, 5 multi-hop, 5 unanswerable).
 Metrics: answer accuracy (keyword check or optional LLM judge), citation
-correctness, retrieval hit rate, refusal accuracy on unanswerable questions,
-and average latency. Results are saved to CSV/JSON plus a PNG chart. All numbers
-come from the current run; nothing is hardcoded.
-"""
+correctness, retrieval hit rate, refusal accuracy, and latency. Exports
+results.json, results.csv, and metrics.png into data/evaluation/."""
 
 import csv
 import json

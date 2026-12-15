@@ -1,9 +1,8 @@
-"""Interactive graph visualization with pyvis (Phase 5).
+"""Interactive graph visualization with pyvis.
 
-Exports the NetworkX graph to a self-contained HTML page (vis.js is inlined so
-it opens offline). Nodes can be colored by community, and a reasoning path can
-be highlighted in red.
-"""
+Exports the NetworkX graph to a self-contained HTML page. Nodes can be colored
+by community, hover shows details, and a reasoning path plus its entities can
+be highlighted for a question. Used by the CLI and the Streamlit Show Graph tab."""
 
 from pathlib import Path
 from typing import Dict, List, Optional
