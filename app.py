@@ -20,7 +20,7 @@ import streamlit as st
 # Copy them into environment variables before backend.config is imported.
 try:
     for secret_key, secret_value in st.secrets.items():
-        os.environ.setdefault(str(secret_key), str(secret_value))
+        os.environ[str(secret_key)] = str(secret_value)
 except Exception:
     pass
 
@@ -124,7 +124,10 @@ def main():
             use_reranker=use_reranker,
             temperature=temperature,
         )
-        st.caption(f"LLM mode: {'llm' if cfg.llm_api_key else 'offline (no LLM_API_KEY)'}")
+        st.caption(
+            f"LLM mode: {'llm' if cfg.llm_api_key else 'offline (no LLM_API_KEY)'} | "
+            f"endpoint: {cfg.llm_base_url}"
+        )
 
         st.divider()
         st.header("Documents")
