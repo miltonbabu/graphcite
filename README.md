@@ -34,6 +34,11 @@
 
 <p align="center"><sub>Built by <strong>Milton Babu</strong> — <a href="https://github.com/miltonbabu">GitHub</a> · <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a></sub></p>
 
+<p align="center">
+  <strong>Live demo:</strong> Streamlit Community Cloud (demo mode — backend modules run directly, no FastAPI server needed)<br/>
+  <strong>Full version:</strong> FastAPI + Neo4j via Docker locally
+</p>
+
 ---
 
 ## At a Glance
@@ -230,7 +235,26 @@ docker compose up -d
 python main.py --rebuild
 ```
 
-Streamlit Community Cloud: push this folder as the repository root, set **Main file path** to `app.py`, and add `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` in **App settings -> Secrets** (template in `.streamlit/secrets.toml.example`).
+### Deploy on Streamlit Community Cloud (Recommended)
+
+The Streamlit app imports the backend Python modules directly, so **no FastAPI server is required** for the demo. FastAPI stays in the repo for local/API use.
+
+1. Push this repository to GitHub (`miltonbabu/graphcite`, branch `main`).
+2. Go to https://share.streamlit.io → **New app** → select the repository and branch.
+3. Set **Main file path** to `app.py`.
+4. In **Advanced settings → Secrets**, add (template in `.streamlit/secrets.toml.example`):
+   ```toml
+   LLM_BASE_URL = "https://api.deepseek.com/v1"
+   LLM_API_KEY = "sk-your-deepseek-key"
+   LLM_MODEL = "deepseek-chat"
+   USE_RERANKER = "1"
+   ```
+5. Click **Deploy**. On first start the app downloads the embedding model and builds the index, knowledge graph, and community summaries from `data/sample_docs/` (cold start may take a few minutes).
+
+Notes:
+- Streamlit Cloud storage is ephemeral; uploads and generated `data/` files reset on restart and the sample index rebuilds automatically.
+- If the free tier is slow or runs out of memory, set `USE_RERANKER = "0"` in Secrets or deploy on a host with more RAM (Railway / Render / Hugging Face Spaces).
+- For the full version locally, run `uvicorn backend.main:app --reload --port 8000` and `docker compose up -d` for Neo4j.
 
 ## Evaluation (Real Numbers Only)
 
