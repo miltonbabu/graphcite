@@ -1,4 +1,8 @@
-"""Central configuration, loaded from the .env file (never hardcode secrets)."""
+"""Central configuration loaded from environment variables / .env (never hardcode secrets).
+
+Covers LLM settings, embedding and reranker models, retrieval parameters
+(top_k, graph hops, similarity threshold), storage paths, optional Neo4j
+connection, and the metadata database path. See .env.example for all keys."""
 
 import os
 from dataclasses import dataclass

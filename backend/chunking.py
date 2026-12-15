@@ -1,8 +1,8 @@
 """Split document pages into overlapping chunks (800 chars, 150 overlap).
 
-Chunks keep metadata (document name, page number, chunk id) so every answer
-can cite exactly where a passage came from.
-"""
+Each chunk keeps metadata (document name, page number, chunk id) so every answer
+can cite exactly where a passage came from. Overlap preserves context that would
+otherwise be cut at a chunk boundary."""
 
 from typing import Dict, List
 
