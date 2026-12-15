@@ -1,12 +1,8 @@
-"""Streamlit UI for GraphCite — GraphRAG QA with citations and reasoning paths.
+"""GraphCite Streamlit app.
 
-Run with:
+Start with:
     streamlit run app.py
-
-Tabs: Chat (question cards with citations, reasoning paths, delete/clear),
-Show Graph (interactive pyvis graph and entity search), Compare (Vector RAG
-vs GraphRAG), and Evaluate (30-question benchmark and charts). Sidebar controls
-models, retrieval settings, uploads, document listing, and index rebuilds."""
+"""
 
 import json
 import os
@@ -207,7 +203,7 @@ def main():
         remaining = demo_remaining_questions()
         if remaining > 0:
             st.info(
-                f"Demo mode: sample documents only — {remaining} of {DEMO_MAX_QUESTIONS} "
+                f"Demo mode: sample documents only - {remaining} of {DEMO_MAX_QUESTIONS} "
                 "questions remaining this session."
             )
         else:
@@ -239,7 +235,7 @@ def main():
         st.divider()
         st.header("Documents")
         if settings.demo_mode:
-            st.info("Demo mode — sample documents are pre-loaded and read-only.")
+            st.info("Demo mode: sample documents are pre-loaded and read-only.")
         else:
             uploaded = st.file_uploader(
                 "Upload PDF / TXT / MD",
@@ -473,7 +469,7 @@ def main():
         compare_disabled = settings.demo_mode and demo_remaining_questions() <= 0
         if settings.demo_mode:
             if compare_disabled:
-                st.caption("Demo limit reached — compare is disabled for this session.")
+                st.caption("Demo limit reached: compare is disabled for this session.")
             else:
                 st.caption(
                     f"Demo mode: {demo_remaining_questions()} of {DEMO_MAX_QUESTIONS} "
@@ -531,7 +527,7 @@ def main():
             "5 unanswerable. Metrics are measured from the live run."
         )
         if settings.demo_mode:
-            st.caption("Demo mode — showing saved evaluation results only; live benchmark runs are disabled.")
+            st.caption("Demo mode: showing saved evaluation results only; live benchmark runs are disabled.")
         elif st.button("Run benchmark"):
             with st.spinner("Running Vector RAG and GraphRAG on 30 questions..."):
                 st.session_state.eval_report = run_evaluation(

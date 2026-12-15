@@ -48,7 +48,7 @@ class Settings:
     neo4j_user: str = os.getenv("NEO4J_USER", "neo4j")
     neo4j_password: str = os.getenv("NEO4J_PASSWORD", "")
 
-    # Phase 6 evaluation
+    # Evaluation benchmark
     eval_questions_path: Path = Path(
         os.getenv("EVAL_QUESTIONS_PATH", str(PROJECT_ROOT / "data" / "eval_questions.json"))
     )
@@ -58,7 +58,7 @@ class Settings:
     use_llm_judge: bool = os.getenv("LLM_JUDGE", "0").lower() in ("1", "true", "yes")
     top_k: int = int(os.getenv("TOP_K", "4"))
     graph_hops: int = int(os.getenv("GRAPH_HOPS", "2"))
-    # Phase 3: cross-encoder reranker (set USE_RERANKER=0 to disable).
+    # Optional cross-encoder reranker (set USE_RERANKER=0 to disable).
     use_reranker: bool = os.getenv("USE_RERANKER", "1").lower() not in ("0", "false", "no")
     # Public Streamlit demo mode: sample docs only, no uploads/delete/rebuild/eval runs.
     demo_mode: bool = os.getenv("DEMO_MODE", "0").strip().lower() in ("1", "true", "yes")

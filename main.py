@@ -60,7 +60,7 @@ def print_result(result: dict) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GraphCite — GraphRAG QA with citations")
+    parser = argparse.ArgumentParser(description="GraphCite: GraphRAG QA with citations")
     parser.add_argument("question", nargs="?", help="Question to ask; omit for interactive mode")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild index, graph, communities")
     parser.add_argument("--graph", action="store_true", help="Print graph edges and exit")

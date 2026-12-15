@@ -1,4 +1,4 @@
-"""Community detection and summaries (Microsoft GraphRAG style).
+"""Community detection and LLM-generated summaries.
 
 Louvain groups closely connected graph entities into communities. For each
 community we build a grounded fact sheet, ask the LLM for a short summary (or

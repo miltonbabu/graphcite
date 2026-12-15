@@ -1,4 +1,4 @@
-"""Optional Neo4j export (Phase 5).
+"""Optional Neo4j export.
 
 NetworkX remains the default zero-dependency graph store. If NEO4J_URI is set
 (for example after `docker compose up -d`), the graph is also exported to Neo4j
