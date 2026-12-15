@@ -1,3 +1,5 @@
+# Keep this file installable on Streamlit Community Cloud.
+# app.py imports backend modules directly; do not remove packages they need.
 # Core dependencies
 chromadb>=0.5
 sentence-transformers>=3.0

@@ -93,6 +93,43 @@ st.markdown(
 )
 
 
+DEMO_MAX_QUESTIONS = 10
+DEMO_MAX_ANSWER_CHARS = 500
+DEMO_LIMIT_MESSAGE = (
+    f"Demo limit reached: you have used all {DEMO_MAX_QUESTIONS} questions in this session. "
+    "Refresh the page to start a new session."
+)
+
+
+def demo_remaining_questions() -> int:
+    used = int(st.session_state.get("demo_questions_used", 0))
+    return max(0, DEMO_MAX_QUESTIONS - used)
+
+
+def demo_try_consume_question() -> bool:
+    """Return False when the demo session limit is reached; otherwise count one question."""
+    if not settings.demo_mode:
+        return True
+    if demo_remaining_questions() <= 0:
+        return False
+    st.session_state.demo_questions_used = int(st.session_state.get("demo_questions_used", 0)) + 1
+    return True
+
+
+def demo_cap_answer(text: str) -> str:
+    if not settings.demo_mode or len(text) <= DEMO_MAX_ANSWER_CHARS:
+        return text
+    trimmed = text[:DEMO_MAX_ANSWER_CHARS].rsplit(" ", 1)[0].rstrip(" .,;:")
+    return trimmed + "…"
+
+
+def render_answer(result):
+    answer = result["answer"]
+    st.markdown(demo_cap_answer(answer))
+    if settings.demo_mode and len(answer) > DEMO_MAX_ANSWER_CHARS:
+        st.caption("Answer shortened for demo mode.")
+
+
 @st.cache_resource
 def load_resources():
     embedder = Embedder(settings.embedding_model)
@@ -143,20 +180,38 @@ def render_result_details(result):
 
 def main():
     embedder, store, summary_store, graph_store = load_resources()
+    # Demo mode only indexes the bundled sample documents; uploads are ignored.
+    startup_extra_dirs = None
+    if not settings.demo_mode and settings.uploads_dir.exists():
+        startup_extra_dirs = [settings.uploads_dir]
 
     if store.count() == 0 or graph_store.stats()["entities"] == 0 or summary_store.count() == 0:
-        extra = [settings.uploads_dir] if settings.uploads_dir.exists() else None
         with st.spinner("Building index, knowledge graph, and community summaries..."):
-            rebuild_pipeline(embedder, store, summary_store, graph_store, settings, extra_dirs=extra)
+            rebuild_pipeline(
+                embedder,
+                store,
+                summary_store,
+                graph_store,
+                settings,
+                extra_dirs=startup_extra_dirs,
+            )
 
-    extra_dirs = [settings.uploads_dir] if settings.uploads_dir.exists() else None
-    document_db = ensure_metadata_db(settings, store, extra_dirs=extra_dirs)
+    document_db = ensure_metadata_db(settings, store, extra_dirs=startup_extra_dirs)
 
     st.title("GraphCite")
     st.caption(
         "Knowledge-graph enhanced RAG: hybrid retrieval (vector + BM25 + graph + "
         "community summaries), reranking, citations, and refusal on weak evidence."
     )
+    if settings.demo_mode:
+        remaining = demo_remaining_questions()
+        if remaining > 0:
+            st.info(
+                f"Demo mode: sample documents only — {remaining} of {DEMO_MAX_QUESTIONS} "
+                "questions remaining this session."
+            )
+        else:
+            st.warning(DEMO_LIMIT_MESSAGE)
 
     # ---------- sidebar ----------
     with st.sidebar:
@@ -183,64 +238,75 @@ def main():
 
         st.divider()
         st.header("Documents")
-        uploaded = st.file_uploader(
-            "Upload PDF / TXT / MD",
-            type=["pdf", "txt", "md"],
-            accept_multiple_files=True,
-        )
-        if uploaded and st.button("Add uploaded documents"):
-            settings.uploads_dir.mkdir(parents=True, exist_ok=True)
-            for uploaded_file in uploaded:
-                filename = Path(uploaded_file.name).name
-                (settings.uploads_dir / filename).write_bytes(uploaded_file.getvalue())
-            with st.spinner("Rebuilding index, graph, and communities..."):
-                stats = rebuild_pipeline(
-                    embedder,
-                    store,
-                    summary_store,
-                    graph_store,
-                    cfg,
-                    extra_dirs=[settings.uploads_dir],
-                )
-            st.success(
-                f"Indexed {stats['chunks']} chunks, {stats['entities']} entities, "
-                f"{stats['communities']} communities."
+        if settings.demo_mode:
+            st.info("Demo mode — sample documents are pre-loaded and read-only.")
+        else:
+            uploaded = st.file_uploader(
+                "Upload PDF / TXT / MD",
+                type=["pdf", "txt", "md"],
+                accept_multiple_files=True,
             )
-            st.rerun()
+            if uploaded and st.button("Add uploaded documents"):
+                settings.uploads_dir.mkdir(parents=True, exist_ok=True)
+                for uploaded_file in uploaded:
+                    filename = Path(uploaded_file.name).name
+                    (settings.uploads_dir / filename).write_bytes(uploaded_file.getvalue())
+                with st.spinner("Rebuilding index, graph, and communities..."):
+                    stats = rebuild_pipeline(
+                        embedder,
+                        store,
+                        summary_store,
+                        graph_store,
+                        cfg,
+                        extra_dirs=[settings.uploads_dir],
+                    )
+                st.success(
+                    f"Indexed {stats['chunks']} chunks, {stats['entities']} entities, "
+                    f"{stats['communities']} communities."
+                )
+                st.rerun()
 
         document_records = document_db.list_documents()
         st.caption(f"{len(document_records)} documents in library (SQLite metadata)")
         for index, record in enumerate(document_records):
             doc_name = record["filename"]
-            col1, col2 = st.columns([4, 1])
-            col1.write(doc_name)
-            col1.caption(
-                f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
-                f"{record['chunks']} chunks"
-            )
-            if col2.button("Delete", key=f"delete_{index}_{doc_name}"):
-                store.delete_document(doc_name)
-                document_db.delete_document(doc_name)
-                upload_path = settings.uploads_dir / doc_name
-                if upload_path.exists():
-                    upload_path.unlink()
-                with st.spinner("Rebuilding graph and communities..."):
-                    rebuild_graph_and_communities(
-                        embedder, store, summary_store, graph_store, cfg
-                    )
-                st.rerun()
-
-        if st.button("Rebuild index"):
-            extra = [settings.uploads_dir] if settings.uploads_dir.exists() else None
-            with st.spinner("Rebuilding index, graph, and communities..."):
-                stats = rebuild_pipeline(
-                    embedder, store, summary_store, graph_store, cfg, extra_dirs=extra
+            if settings.demo_mode:
+                st.write(doc_name)
+                st.caption(
+                    f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
+                    f"{record['chunks']} chunks"
                 )
-            st.success(
-                f"Rebuilt: {stats['chunks']} chunks, {stats['entities']} entities, "
-                f"{stats['relations']} relations, {stats['communities']} communities."
-            )
-            st.rerun()
+            else:
+                col1, col2 = st.columns([4, 1])
+                col1.write(doc_name)
+                col1.caption(
+                    f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
+                    f"{record['chunks']} chunks"
+                )
+                if col2.button("Delete", key=f"delete_{index}_{doc_name}"):
+                    store.delete_document(doc_name)
+                    document_db.delete_document(doc_name)
+                    upload_path = settings.uploads_dir / doc_name
+                    if upload_path.exists():
+                        upload_path.unlink()
+                    with st.spinner("Rebuilding graph and communities..."):
+                        rebuild_graph_and_communities(
+                            embedder, store, summary_store, graph_store, cfg
+                        )
+                    st.rerun()
+
+        if not settings.demo_mode:
+            if st.button("Rebuild index"):
+                extra = [settings.uploads_dir] if settings.uploads_dir.exists() else None
+                with st.spinner("Rebuilding index, graph, and communities..."):
+                    stats = rebuild_pipeline(
+                        embedder, store, summary_store, graph_store, cfg, extra_dirs=extra
+                    )
+                st.success(
+                    f"Rebuilt: {stats['chunks']} chunks, {stats['entities']} entities, "
+                    f"{stats['relations']} relations, {stats['communities']} communities."
+                )
+                st.rerun()
 
     # ---------- tabs ----------
     tab_chat, tab_graph, tab_compare, tab_evaluate = st.tabs(
@@ -254,6 +320,9 @@ def main():
             st.session_state.chat_counter = 0
 
         def ask_and_store(question: str) -> None:
+            if not demo_try_consume_question():
+                st.warning(DEMO_LIMIT_MESSAGE)
+                return
             with st.spinner("Searching vector index, knowledge graph, and community summaries..."):
                 result = answer_question(
                     question,
@@ -298,8 +367,11 @@ def main():
                 st.markdown("#### Start a conversation")
                 st.caption("Pick an example question or type your own in the chat box below.")
                 cols = st.columns(2)
+                suggestions_disabled = settings.demo_mode and demo_remaining_questions() <= 0
                 for index, example in enumerate(examples):
-                    if cols[index % 2].button(example, key=f"suggest_{index}"):
+                    if cols[index % 2].button(
+                        example, key=f"suggest_{index}", disabled=suggestions_disabled
+                    ):
                         ask_and_store(example)
                         st.rerun()
 
@@ -322,11 +394,20 @@ def main():
                     st.markdown(item["question"])
                 with st.chat_message("assistant"):
                     result = item["result"]
-                    st.markdown(result["answer"])
+                    render_answer(result)
                     render_result_details(result)
 
-        st.caption("Type your question in the box below and press Enter to ask GraphCite.")
-        question = st.chat_input("Ask a question about your documents...")
+        chat_disabled = settings.demo_mode and demo_remaining_questions() <= 0
+        if settings.demo_mode and not chat_disabled:
+            st.caption(
+                f"Demo mode: {demo_remaining_questions()} of {DEMO_MAX_QUESTIONS} questions remaining. "
+                "Type your question in the box below and press Enter."
+            )
+        elif not settings.demo_mode:
+            st.caption("Type your question in the box below and press Enter to ask GraphCite.")
+        question = st.chat_input(
+            "Ask a question about your documents...", disabled=chat_disabled
+        )
         if question:
             ask_and_store(question)
             st.rerun()
@@ -389,33 +470,46 @@ def main():
         st.subheader("Vector RAG vs GraphRAG")
         st.caption("Ask the same question to both systems and compare answers and latency.")
         compare_question = st.text_input("Question to compare", key="compare_question")
-        if st.button("Compare answers") and compare_question.strip():
-            with st.spinner("Running both systems..."):
-                started = time.perf_counter()
-                vector_result = answer_vector_only(
-                    compare_question, embedder, store, cfg, cfg.top_k
+        compare_disabled = settings.demo_mode and demo_remaining_questions() <= 0
+        if settings.demo_mode:
+            if compare_disabled:
+                st.caption("Demo limit reached — compare is disabled for this session.")
+            else:
+                st.caption(
+                    f"Demo mode: {demo_remaining_questions()} of {DEMO_MAX_QUESTIONS} "
+                    "questions remaining (each comparison counts as one question)."
                 )
-                vector_ms = (time.perf_counter() - started) * 1000
+        if st.button("Compare answers", disabled=compare_disabled) and compare_question.strip():
+            if not demo_try_consume_question():
+                st.warning(DEMO_LIMIT_MESSAGE)
+            else:
+                with st.spinner("Running both systems..."):
+                    started = time.perf_counter()
+                    vector_result = answer_vector_only(
+                        compare_question, embedder, store, cfg, cfg.top_k
+                    )
+                    vector_ms = (time.perf_counter() - started) * 1000
 
-                started = time.perf_counter()
-                graph_result = answer_question(
-                    compare_question,
-                    embedder,
-                    store,
-                    cfg,
-                    cfg.top_k,
-                    graph_store=graph_store,
-                    summary_store=summary_store,
-                )
-                graph_ms = (time.perf_counter() - started) * 1000
+                    started = time.perf_counter()
+                    graph_result = answer_question(
+                        compare_question,
+                        embedder,
+                        store,
+                        cfg,
+                        cfg.top_k,
+                        graph_store=graph_store,
+                        summary_store=summary_store,
+                    )
+                    graph_ms = (time.perf_counter() - started) * 1000
 
-            st.session_state.compare_result = {
-                "question": compare_question,
-                "vector": vector_result,
-                "vector_ms": vector_ms,
-                "graphrag": graph_result,
-                "graphrag_ms": graph_ms,
-            }
+                st.session_state.compare_result = {
+                    "question": compare_question,
+                    "vector": vector_result,
+                    "vector_ms": vector_ms,
+                    "graphrag": graph_result,
+                    "graphrag_ms": graph_ms,
+                }
+                st.rerun()
 
         stored = st.session_state.get("compare_result")
         if stored:
@@ -423,11 +517,11 @@ def main():
             left, right = st.columns(2)
             with left:
                 st.markdown(f"### Vector RAG ({stored['vector_ms']:.0f} ms)")
-                st.write(stored["vector"]["answer"])
+                render_answer(stored["vector"])
                 render_result_details(stored["vector"])
             with right:
                 st.markdown(f"### GraphRAG ({stored['graphrag_ms']:.0f} ms)")
-                st.write(stored["graphrag"]["answer"])
+                render_answer(stored["graphrag"])
                 render_result_details(stored["graphrag"])
 
     with tab_evaluate:
@@ -436,7 +530,9 @@ def main():
             "30 questions over the sample documents: 20 answerable, 5 multi-hop, "
             "5 unanswerable. Metrics are measured from the live run."
         )
-        if st.button("Run benchmark"):
+        if settings.demo_mode:
+            st.caption("Demo mode — showing saved evaluation results only; live benchmark runs are disabled.")
+        elif st.button("Run benchmark"):
             with st.spinner("Running Vector RAG and GraphRAG on 30 questions..."):
                 st.session_state.eval_report = run_evaluation(
                     embedder,
@@ -490,7 +586,10 @@ def main():
                     mime="application/json",
                 )
         else:
-            st.info("No evaluation results yet. Click 'Run benchmark' to generate them.")
+            if settings.demo_mode:
+                st.info("No saved evaluation results are available in demo mode.")
+            else:
+                st.info("No evaluation results yet. Click 'Run benchmark' to generate them.")
 
 
 if __name__ == "__main__":

@@ -15,7 +15,10 @@ data/communities.json
 data/graph.html
 data/uploads/
 data/metadata.db*
-data/evaluation/
+data/evaluation/*
+!data/evaluation/results.json
+!data/evaluation/results.csv
+!data/evaluation/metrics.png
 
 # OS / editor
 .DS_Store

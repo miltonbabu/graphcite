@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <strong>Live demo:</strong> <a href="https://graphcite.streamlit.app/">graphcite.streamlit.app</a> (Streamlit demo mode — backend modules run directly, no FastAPI server needed)<br/>
-  <strong>Full version:</strong> FastAPI + Neo4j via Docker locally
+  <strong>Live demo:</strong> <a href="https://graphcite.streamlit.app/">graphcite.streamlit.app</a><br/>
+  Live demo runs the Streamlit UI (demo mode, sample documents); full version with FastAPI + optional Neo4j runs locally via Docker.
 </p>
 
 <p align="center">
@@ -255,10 +255,12 @@ The Streamlit app imports the backend Python modules directly, so **no FastAPI s
    LLM_API_KEY = "sk-your-deepseek-key"
    LLM_MODEL = "deepseek-chat"
    USE_RERANKER = "1"
+   DEMO_MODE = "1"
    ```
 5. Click **Deploy**. On first start the app downloads the embedding model and builds the index, knowledge graph, and community summaries from `data/sample_docs/` (cold start may take a few minutes).
 
 Notes:
+- `DEMO_MODE = "1"` locks the public app to read-only sample documents (no upload/delete/rebuild/evaluation runs), limits visitors to 10 questions per session across Chat and Compare, and caps answer length. Local runs default to `DEMO_MODE=0` (full controls).
 - Streamlit Cloud storage is ephemeral; uploads and generated `data/` files reset on restart and the sample index rebuilds automatically.
 - If the free tier is slow or runs out of memory, set `USE_RERANKER = "0"` in Secrets or deploy on a host with more RAM (Railway / Render / Hugging Face Spaces).
 - For the full version locally, run `uvicorn backend.main:app --reload --port 8000` and `docker compose up -d` for Neo4j.
