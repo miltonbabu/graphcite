@@ -1,4 +1,8 @@
-"""Local sentence-transformers embeddings (free, no API key)."""
+"""Local sentence-transformers embeddings (free, no API key).
+
+The model (BAAI/bge-small-en-v1.5 by default) is loaded lazily and cached, so
+CLI commands that do not need embeddings stay fast. Vectors are normalized for
+cosine similarity search in ChromaDB."""
 
 import os
 from functools import lru_cache

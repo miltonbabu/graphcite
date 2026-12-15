@@ -1,4 +1,8 @@
-"""ChromaDB persistent vector store for document chunks."""
+"""ChromaDB persistent vector store for document chunks and community summaries.
+
+Uses one persistent client per storage path and exposes helpers to add chunks,
+delete a single document's chunks by metadata filter, read chunk text by id,
+and query the nearest chunks. Community summaries live in a second collection."""
 
 from pathlib import Path
 from typing import Dict, List, Optional
