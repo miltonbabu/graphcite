@@ -1,10 +1,9 @@
-"""Cross-encoder reranking (Phase 3).
+"""Cross-encoder reranking.
 
 Bi-encoders (embeddings) compare the question and chunk separately, which is
-fast but less precise. A cross-encoder reads the question and chunk together
-and gives a more accurate relevance score, so we use it to reorder the merged
-hybrid candidates. It can be switched off with USE_RERANKER=0.
-"""
+fast but less precise. A cross-encoder reads question and chunk together and
+scores relevance directly. The model is loaded lazily and failures fall back
+to the original hybrid order."""
 
 import logging
 import os

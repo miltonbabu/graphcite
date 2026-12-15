@@ -1,4 +1,9 @@
-"""One-call pipeline helpers used by the UI and API."""
+"""One-call pipeline helpers used by the UI and API.
+
+rebuild_pipeline() parses documents, builds Chroma chunks, rebuilds the graph
+and communities, and syncs SQLite metadata. rebuild_graph_and_communities()
+recomputes graph and summaries after a document is deleted without re-parsing
+the remaining files."""
 
 from pathlib import Path
 from typing import Dict, List, Optional

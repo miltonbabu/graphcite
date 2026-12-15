@@ -1,13 +1,11 @@
-"""Hybrid retrieval (Phase 4): routing + vector + BM25 + graph + community summaries.
+"""Hybrid retrieval: routing + vector + BM25 + graph + community summaries.
 
 1. Query routing   -> local (entity question), multi-hop, or global (theme/summary)
-2. Vector search   -> semantic similarity ("car" ~ "automobile")
-3. BM25 search     -> exact keyword match, good for names and rare terms
-4. Graph search    -> follow relations from entities in the question
-5. Global search   -> retrieve community summaries (GraphRAG global search)
-6. Merge + dedupe  -> one hit per chunk, remembering which methods found it
-7. Rerank          -> cross-encoder orders the final candidates
-"""
+2. Vector search   -> semantic similarity
+3. BM25 search     -> exact keyword matching
+4. Graph traversal -> relations and evidence chunks around question entities
+5. Community layer -> retrieved when the route is global
+6. Merge, deduplicate, and optionally rerank the combined candidates."""
 
 import re
 from typing import Dict, List, Optional

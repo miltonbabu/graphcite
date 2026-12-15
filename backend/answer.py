@@ -1,4 +1,9 @@
-"""Grounded answer generation with citations, graph reasoning paths, and refusal."""
+"""Grounded answer generation with citations, graph reasoning paths, and refusal.
+
+Builds an evidence-only prompt from retrieved chunks and graph paths, asks the
+LLM to cite each claim as [doc p.N], and refuses with a fixed sentence when the
+evidence is weak or missing. Offline mode returns the best passage with a
+citation plus similarity and lexical-overlap refusal guards."""
 
 import logging
 import re
