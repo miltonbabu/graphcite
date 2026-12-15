@@ -2,8 +2,8 @@
 
 Files themselves stay on the computer's disk (data/sample_docs, data/uploads).
 SQLite only tracks metadata: filename, file path, source, size, chunk count,
-indexed flag, and last update time. ChromaDB remains the vector store.
-"""
+and indexed timestamp. sync_from_index() keeps rows consistent with Chroma and
+prunes entries whose files were removed."""
 
 import sqlite3
 from datetime import datetime, timezone

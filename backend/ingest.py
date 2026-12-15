@@ -1,4 +1,8 @@
-"""Read PDF / TXT / MD files into pages containing citation metadata."""
+"""Read PDF / TXT / MD files into pages containing citation metadata.
+
+PDFs are parsed with PyMuPDF so page numbers are preserved for citations;
+TXT and Markdown files are treated as a single page. build_index() parses
+folders, chunks pages, embeds chunks, and stores them in ChromaDB."""
 
 import logging
 from pathlib import Path
