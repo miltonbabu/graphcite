@@ -43,6 +43,26 @@ st.set_page_config(page_title="GraphCite", layout="wide")
 st.markdown(
     """
     <style>
+    section[data-testid="stSidebar"] {
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+    section[data-testid="stSidebar"] > div:first-child,
+    section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+        height: 100vh !important;
+        overflow-y: auto !important;
+        padding-bottom: 2.5rem !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+        padding-bottom: 2rem !important;
+    }
+    section[data-testid="stSidebar"] ::-webkit-scrollbar {
+        width: 8px;
+    }
+    section[data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.45);
+        border-radius: 999px;
+    }
     div[data-testid="stChatInput"] {
         border: 2px solid #38bdf8 !important;
         border-radius: 18px !important;
