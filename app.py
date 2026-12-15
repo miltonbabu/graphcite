@@ -3,9 +3,10 @@
 Run with:
     streamlit run app.py
 
-Tabs: Chat, Show Graph, Compare, Evaluate. The sidebar holds settings, document
-upload, document list/delete, and rebuild controls.
-"""
+Tabs: Chat (question cards with citations, reasoning paths, delete/clear),
+Show Graph (interactive pyvis graph and entity search), Compare (Vector RAG
+vs GraphRAG), and Evaluate (30-question benchmark and charts). Sidebar controls
+models, retrieval settings, uploads, document listing, and index rebuilds."""
 
 import json
 import os
