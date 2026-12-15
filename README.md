@@ -22,6 +22,7 @@
   <a href="#project-overview">Overview</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#architecture">Architecture</a> ·
+  <a href="https://graphcite.streamlit.app/">Live Demo</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#evaluation-real-numbers-only">Evaluation</a> ·
   <a href="https://github.com/miltonbabu">GitHub</a> ·
@@ -35,7 +36,11 @@
 <p align="center"><sub>Built by <strong>Milton Babu</strong> — <a href="https://github.com/miltonbabu">GitHub</a> · <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a></sub></p>
 
 <p align="center">
-  <strong>Live demo:</strong> Streamlit Community Cloud (demo mode — backend modules run directly, no FastAPI server needed)<br/>
+  <a href="https://graphcite.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-graphcite.streamlit.app-2DD4BF?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the live demo" /></a>
+</p>
+
+<p align="center">
+  <strong>Live demo:</strong> <a href="https://graphcite.streamlit.app/">graphcite.streamlit.app</a> (Streamlit demo mode — backend modules run directly, no FastAPI server needed)<br/>
   <strong>Full version:</strong> FastAPI + Neo4j via Docker locally
 </p>
 
@@ -236,6 +241,8 @@ python main.py --rebuild
 ```
 
 ### Deploy on Streamlit Community Cloud (Recommended)
+
+**Live demo:** https://graphcite.streamlit.app/
 
 The Streamlit app imports the backend Python modules directly, so **no FastAPI server is required** for the demo. FastAPI stays in the repo for local/API use.
 
