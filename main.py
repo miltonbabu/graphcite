@@ -2,14 +2,10 @@
 
 Usage:
     python main.py                     # interactive questions
-    python main.py "your question"     # answer one question
-    python main.py --rebuild           # rebuild index, graph, communities (+ Neo4j)
-    python main.py --graph             # print graph edges
-    python main.py --communities       # print community summaries
+    python main.py "question"          # ask one question
+    python main.py --rebuild           # rebuild index, graph, and communities
     python main.py --visualize         # export data/graph.html
-    python main.py --visualize "Where does Milton study?"  # highlight its path
-    python main.py --evaluate          # Vector RAG vs GraphRAG benchmark + charts
-"""
+    python main.py --evaluate          # run Vector vs GraphRAG benchmark"""
 
 import argparse
 import logging
