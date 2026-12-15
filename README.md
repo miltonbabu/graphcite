@@ -1,12 +1,51 @@
-# GraphCite
+<p align="center">
+  <img src="docs/banner.svg" alt="GraphCite — GraphRAG Question Answering with Citations and Reasoning Paths" width="100%" />
+</p>
 
-**GraphRAG Question Answering with Citations and Reasoning Paths.**
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+  <a href="https://www.trychroma.com/"><img src="https://img.shields.io/badge/ChromaDB-6E56CF?style=for-the-badge" alt="ChromaDB" /></a>
+  <a href="https://networkx.org/"><img src="https://img.shields.io/badge/NetworkX-2E8B57?style=for-the-badge" alt="NetworkX" /></a>
+  <a href="https://www.deepseek.com/"><img src="https://img.shields.io/badge/DeepSeek-4D6BFE?style=for-the-badge" alt="DeepSeek" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
+</p>
 
-Upload documents, build a knowledge graph + vector index, ask questions, and get cited answers with reasoning paths — compared against plain Vector RAG.
+<p align="center">
+  <strong>GraphRAG Question Answering with Citations and Reasoning Paths</strong><br/>
+  Upload documents → build a knowledge graph + vector index → ask questions → get cited answers with reasoning paths.<br/>
+  Compared against a plain Vector RAG baseline on a real 30-question benchmark.
+</p>
 
-![Demo — Chat, Knowledge Graph, and Evaluation](docs/demo.gif)
+<p align="center">
+  <a href="#project-overview">Overview</a> ·
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#evaluation-real-numbers-only">Evaluation</a> ·
+  <a href="https://github.com/miltonbabu">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a>
+</p>
 
-Built by **Milton Babu** · [GitHub](https://github.com/miltonbabu) · [LinkedIn](https://www.linkedin.com/in/milton-babu/)
+<p align="center">
+  <img src="docs/demo.gif" alt="GraphCite demo — Chat, Knowledge Graph, and Evaluation" width="880" />
+</p>
+
+<p align="center"><sub>Built by <strong>Milton Babu</strong> — <a href="https://github.com/miltonbabu">GitHub</a> · <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a></sub></p>
+
+---
+
+## At a Glance
+
+| | |
+| :--- | :--- |
+| **Problem** | Plain RAG misses multi-hop and global questions and can hallucinate without traceable evidence. |
+| **Approach** | GraphRAG: knowledge graph + vector index + BM25 + community summaries + cross-encoder reranker. |
+| **Answer style** | Evidence-only answers with `[doc p.N]` citations, graph reasoning paths, and explicit refusal. |
+| **Interfaces** | Streamlit app (Chat, Show Graph, Compare, Evaluate) + FastAPI REST API + CLI. |
+| **Benchmark** | 30 questions · 20 answerable · 5 multi-hop · 5 unanswerable · measured accuracy, citations, latency. |
+| **Storage** | Local files, SQLite metadata, ChromaDB vectors, NetworkX graph (optional Neo4j export). |
 
 ---
 
@@ -41,7 +80,8 @@ This project implements a **GraphRAG question-answering system** from scratch:
 4. Questions are answered by **hybrid retrieval** (vector search + BM25 + graph traversal + community summaries + reranker) with **citations**, **reasoning paths**, and **explicit refusal** when evidence is insufficient.
 5. A **Streamlit app** and a **FastAPI REST API** expose the system, and an evaluation dashboard compares it against a plain vector-only RAG baseline on a 30-question benchmark.
 
-The project also works **offline without an API key**: embeddings and retrieval run locally, and heuristic extraction/summaries replace the LLM so the demo remains runnable.
+> [!NOTE]
+> The project also works **offline without an API key**: embeddings and retrieval run locally, and heuristic extraction/summaries replace the LLM so the demo remains runnable.
 
 ## What I Built
 
@@ -95,13 +135,19 @@ GraphRAG addresses this by storing structured relations between entities, follow
 
 Ask questions in the chat box or click a suggested question. Each answer card shows the answer, query route, retrieval counts, an expandable reasoning path, and expandable citations with the original source chunk. Each chat can be deleted individually, or all chats can be cleared.
 
-![Chat tab](docs/screenshots/chat.jpg)
+<p align="center">
+  <img src="docs/screenshots/chat.jpg" alt="GraphCite Chat tab: answer card with citations expanded" width="860" />
+</p>
+<p align="center"><sub>Chat tab — grounded answer with route, retrieval counts, reasoning path, and expanded citations.</sub></p>
 
 ### Show Graph
 
 The **Show Graph** tab renders the knowledge graph interactively: nodes are entities colored by community, edges are typed relations. Drag to pan, scroll to zoom, hover for descriptions/evidence, search an entity to highlight matches and inspect its relations, and see the latest chat answer's reasoning path highlighted in red.
 
-![Show Graph tab](docs/screenshots/graph.jpg)
+<p align="center">
+  <img src="docs/screenshots/graph.jpg" alt="GraphCite Show Graph tab: interactive knowledge graph" width="860" />
+</p>
+<p align="center"><sub>Show Graph tab — entities colored by community, typed relations, and entity search.</sub></p>
 
 ### Compare
 
@@ -116,7 +162,10 @@ Each side shows the answer, citations, retrieval details, and latency.
 
 Runs both systems on the 30-question benchmark and displays the metrics table and chart, with CSV/JSON downloads.
 
-![Evaluate tab](docs/screenshots/evaluate.jpg)
+<p align="center">
+  <img src="docs/screenshots/evaluate.jpg" alt="GraphCite Evaluate tab: Vector RAG vs GraphRAG metrics table and chart" width="860" />
+</p>
+<p align="center"><sub>Evaluate tab — measured Vector RAG vs GraphRAG metrics and latency chart.</sub></p>
 
 ## Architecture
 
@@ -185,6 +234,9 @@ Streamlit Community Cloud: push this folder as the repository root, set **Main f
 
 ## Evaluation (Real Numbers Only)
 
+> [!IMPORTANT]
+> All numbers below are measured by `backend/evaluate.py` on the 30-question benchmark and saved to `data/evaluation/` — none are hardcoded.
+
 | Method | Accuracy | Citation | Latency (per question) |
 |---|---|---|---|
 | Vector RAG | 100.0% | 100% | 0.684 s |
@@ -237,7 +289,12 @@ ChromaDB --stores--> vector embeddings
 
 ## License / Contact
 
-- **License:** MIT (see [LICENSE](LICENSE))
-- **GitHub:** [github.com/miltonbabu](https://github.com/miltonbabu)
-- **LinkedIn:** [linkedin.com/in/milton-babu](https://www.linkedin.com/in/milton-babu/)
-- **Author:** Milton Babu
+<p align="center">
+  <strong>GraphCite</strong> — built by Milton Babu
+</p>
+
+<p align="center">
+  <a href="https://github.com/miltonbabu">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/milton-babu/">LinkedIn</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>
