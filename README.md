@@ -260,7 +260,7 @@ The Streamlit app imports the backend Python modules directly, so **no FastAPI s
 5. Click **Deploy**. On first start the app downloads the embedding model and builds the index, knowledge graph, and community summaries from `data/sample_docs/` (cold start may take a few minutes).
 
 Notes:
-- `DEMO_MODE = "1"` locks the public app to read-only sample documents (no upload/delete/rebuild/evaluation runs), limits visitors to 10 questions per session across Chat and Compare, and caps answer length. Local runs default to `DEMO_MODE=0` (full controls).
+- `DEMO_MODE = "1"` keeps the bundled sample documents read-only (no delete/rebuild/evaluation runs) while still allowing visitors to upload their own PDF / TXT / MD files, limits visitors to 10 questions per session across Chat and Compare, and caps answer length. Local runs default to `DEMO_MODE=0` (full controls).
 - Streamlit Cloud storage is ephemeral; uploads and generated `data/` files reset on restart and the sample index rebuilds automatically.
 - If the free tier is slow or runs out of memory, set `USE_RERANKER = "0"` in Secrets or deploy on a host with more RAM (Railway / Render / Hugging Face Spaces).
 - For the full version locally, run `uvicorn backend.main:app --reload --port 8000` and `docker compose up -d` for Neo4j.

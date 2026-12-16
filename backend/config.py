@@ -60,7 +60,7 @@ class Settings:
     graph_hops: int = int(os.getenv("GRAPH_HOPS", "2"))
     # Optional cross-encoder reranker (set USE_RERANKER=0 to disable).
     use_reranker: bool = os.getenv("USE_RERANKER", "1").lower() not in ("0", "false", "no")
-    # Public Streamlit demo mode: sample docs only, no uploads/delete/rebuild/eval runs.
+    # Public Streamlit demo mode: session limits, answer cap, sample docs read-only; uploads allowed.
     demo_mode: bool = os.getenv("DEMO_MODE", "0").strip().lower() in ("1", "true", "yes")
     rerank_model: str = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
     temperature: float = float(os.getenv("TEMPERATURE", "0.0"))

@@ -176,9 +176,9 @@ def render_result_details(result):
 
 def main():
     embedder, store, summary_store, graph_store = load_resources()
-    # Demo mode only indexes the bundled sample documents; uploads are ignored.
+    # Always include user uploads on startup (also in demo mode on Streamlit Cloud).
     startup_extra_dirs = None
-    if not settings.demo_mode and settings.uploads_dir.exists():
+    if settings.uploads_dir.exists():
         startup_extra_dirs = [settings.uploads_dir]
 
     if store.count() == 0 or graph_store.stats()["entities"] == 0 or summary_store.count() == 0:
@@ -203,7 +203,7 @@ def main():
         remaining = demo_remaining_questions()
         if remaining > 0:
             st.info(
-                f"Demo mode: sample documents only - {remaining} of {DEMO_MAX_QUESTIONS} "
+                f"Demo mode: {remaining} of {DEMO_MAX_QUESTIONS} "
                 "questions remaining this session."
             )
         else:
@@ -235,61 +235,58 @@ def main():
         st.divider()
         st.header("Documents")
         if settings.demo_mode:
-            st.info("Demo mode: sample documents are pre-loaded and read-only.")
-        else:
-            uploaded = st.file_uploader(
-                "Upload PDF / TXT / MD",
-                type=["pdf", "txt", "md"],
-                accept_multiple_files=True,
+            st.info(
+                "Demo mode: sample documents are pre-loaded and read-only. "
+                "You can still upload your own PDF / TXT / MD files."
             )
-            if uploaded and st.button("Add uploaded documents"):
-                settings.uploads_dir.mkdir(parents=True, exist_ok=True)
-                for uploaded_file in uploaded:
-                    filename = Path(uploaded_file.name).name
-                    (settings.uploads_dir / filename).write_bytes(uploaded_file.getvalue())
-                with st.spinner("Rebuilding index, graph, and communities..."):
-                    stats = rebuild_pipeline(
-                        embedder,
-                        store,
-                        summary_store,
-                        graph_store,
-                        cfg,
-                        extra_dirs=[settings.uploads_dir],
-                    )
-                st.success(
-                    f"Indexed {stats['chunks']} chunks, {stats['entities']} entities, "
-                    f"{stats['communities']} communities."
+        uploaded = st.file_uploader(
+            "Upload PDF / TXT / MD",
+            type=["pdf", "txt", "md"],
+            accept_multiple_files=True,
+        )
+        if uploaded and st.button("Add uploaded documents"):
+            settings.uploads_dir.mkdir(parents=True, exist_ok=True)
+            for uploaded_file in uploaded:
+                filename = Path(uploaded_file.name).name
+                (settings.uploads_dir / filename).write_bytes(uploaded_file.getvalue())
+            with st.spinner("Rebuilding index, graph, and communities..."):
+                stats = rebuild_pipeline(
+                    embedder,
+                    store,
+                    summary_store,
+                    graph_store,
+                    cfg,
+                    extra_dirs=[settings.uploads_dir],
                 )
-                st.rerun()
+            st.success(
+                f"Indexed {stats['chunks']} chunks, {stats['entities']} entities, "
+                f"{stats['communities']} communities."
+            )
+            st.rerun()
 
         document_records = document_db.list_documents()
         st.caption(f"{len(document_records)} documents in library (SQLite metadata)")
         for index, record in enumerate(document_records):
             doc_name = record["filename"]
-            if settings.demo_mode:
-                st.write(doc_name)
-                st.caption(
-                    f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
-                    f"{record['chunks']} chunks"
-                )
-            else:
-                col1, col2 = st.columns([4, 1])
-                col1.write(doc_name)
-                col1.caption(
-                    f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
-                    f"{record['chunks']} chunks"
-                )
-                if col2.button("Delete", key=f"delete_{index}_{doc_name}"):
-                    store.delete_document(doc_name)
-                    document_db.delete_document(doc_name)
-                    upload_path = settings.uploads_dir / doc_name
-                    if upload_path.exists():
-                        upload_path.unlink()
-                    with st.spinner("Rebuilding graph and communities..."):
-                        rebuild_graph_and_communities(
-                            embedder, store, summary_store, graph_store, cfg
-                        )
-                    st.rerun()
+            col1, col2 = st.columns([4, 1])
+            col1.write(doc_name)
+            col1.caption(
+                f"{record['source']} | {record['size_bytes'] / 1024:.1f} KB | "
+                f"{record['chunks']} chunks"
+            )
+            if settings.demo_mode and record["source"] != "upload":
+                continue
+            if col2.button("Delete", key=f"delete_{index}_{doc_name}"):
+                store.delete_document(doc_name)
+                document_db.delete_document(doc_name)
+                upload_path = settings.uploads_dir / doc_name
+                if upload_path.exists():
+                    upload_path.unlink()
+                with st.spinner("Rebuilding graph and communities..."):
+                    rebuild_graph_and_communities(
+                        embedder, store, summary_store, graph_store, cfg
+                    )
+                st.rerun()
 
         if not settings.demo_mode:
             if st.button("Rebuild index"):
