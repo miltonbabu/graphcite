@@ -28,6 +28,7 @@ from backend.evaluate import answer_vector_only, format_evaluation_report, run_e
 from backend.graph_store import GraphStore
 from backend.pipeline import (
     ensure_metadata_db,
+    pipeline_lock,
     rebuild_graph_and_communities,
     rebuild_pipeline,
 )
@@ -181,16 +182,21 @@ def main():
     if settings.uploads_dir.exists():
         startup_extra_dirs = [settings.uploads_dir]
 
-    if store.count() == 0 or graph_store.stats()["entities"] == 0 or summary_store.count() == 0:
-        with st.spinner("Building index, knowledge graph, and community summaries..."):
-            rebuild_pipeline(
-                embedder,
-                store,
-                summary_store,
-                graph_store,
-                settings,
-                extra_dirs=startup_extra_dirs,
-            )
+    with pipeline_lock():
+        if (
+            store.count() == 0
+            or graph_store.stats()["entities"] == 0
+            or summary_store.count() == 0
+        ):
+            with st.spinner("Building index, knowledge graph, and community summaries..."):
+                rebuild_pipeline(
+                    embedder,
+                    store,
+                    summary_store,
+                    graph_store,
+                    settings,
+                    extra_dirs=startup_extra_dirs,
+                )
 
     document_db = ensure_metadata_db(settings, store, extra_dirs=startup_extra_dirs)
 
@@ -277,15 +283,16 @@ def main():
             if settings.demo_mode and record["source"] != "upload":
                 continue
             if col2.button("Delete", key=f"delete_{index}_{doc_name}"):
-                store.delete_document(doc_name)
-                document_db.delete_document(doc_name)
-                upload_path = settings.uploads_dir / doc_name
-                if upload_path.exists():
-                    upload_path.unlink()
-                with st.spinner("Rebuilding graph and communities..."):
-                    rebuild_graph_and_communities(
-                        embedder, store, summary_store, graph_store, cfg
-                    )
+                with pipeline_lock():
+                    store.delete_document(doc_name)
+                    document_db.delete_document(doc_name)
+                    upload_path = settings.uploads_dir / doc_name
+                    if upload_path.exists():
+                        upload_path.unlink()
+                    with st.spinner("Rebuilding graph and communities..."):
+                        rebuild_graph_and_communities(
+                            embedder, store, summary_store, graph_store, cfg
+                        )
                 st.rerun()
 
         if not settings.demo_mode:
